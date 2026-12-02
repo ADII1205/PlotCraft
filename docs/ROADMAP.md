@@ -20,3 +20,6 @@ Smart fit wing-ratio search, concept comparison, area breakdown, cost scenarios,
 - IFC/DXF export, 3D massing and professional review workflow.
 
 Proposed features are not implemented in v0.2.
+
+## Implemented in v0.3
+Drafting workspace, manual wing allocation, linework and zones, dimension strings, scale bar and basic DXF export. Full room editing remains proposed.

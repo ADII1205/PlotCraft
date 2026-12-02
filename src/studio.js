@@ -21,13 +21,14 @@ export function estimate(plan,rate,contingency){
  return {sqft,base,extra,total:base+extra};
 }
 export function snapshot(input,variant,location={},budget={}){
- if(!input||typeof input!=='object'||!['ft','m'].includes(input.unit)||typeof input.study!=='boolean'||!Number.isInteger(variant)||variant<0||variant>3)throw Error('Invalid project settings.');
+ if(!input||typeof input!=='object'||!['ft','m'].includes(input.unit)||typeof input.study!=='boolean'||!Number.isInteger(variant)||variant<0||variant>4)throw Error('Invalid project settings.');
  const plan=generate(input,variant);
  const coordinates=location.coordinates==null?null:validateCoords(location.coordinates.lat,location.coordinates.lon);
  const address=typeof location.address==='string'?location.address.slice(0,250):'';
  const rate=budget.rate??0,contingency=budget.contingency??10;
  estimate(plan,rate,contingency);
  const keys=['unit','width','depth','front','rear','side','beds','baths','road','study'];
+ if(input.splitRatio!==undefined){if(!Number.isFinite(input.splitRatio)||input.splitRatio<.25||input.splitRatio>.75)throw Error('Invalid split ratio.');keys.push('splitRatio');}
  return {schemaVersion:2,inputs:Object.fromEntries(keys.map(k=>[k,input[k]])),variant,location:{address,coordinates},budget:{rate,contingency}};
 }
 export function readSnapshot(raw){

@@ -1,29 +1,29 @@
-<div align="center">
-<img src="assets/mark.svg" width="80" alt="PlotCraft logo">
+# PlotCraft
 
-# PlotCraft Studio
+Residential schematic drafting in the browser. No account or backend.
 
-**Good homes start with good ground.**
-
-A privacy-first, dependency-free residential concept planning workbench.
-
-![JavaScript](https://img.shields.io/badge/JavaScript-ES_modules-F7DF1E?logo=javascript&logoColor=black) ![Tests](https://img.shields.io/badge/tests-Node.js-339933?logo=node.js&logoColor=white) ![Status](https://img.shields.io/badge/status-prototype-blue) ![No API keys](https://img.shields.io/badge/API_keys-none-16816d)
-
-</div>
+[![Build](https://github.com/ADII1205/PlotCraft/actions/workflows/ci.yml/badge.svg)](https://github.com/ADII1205/PlotCraft/actions/workflows/ci.yml) · [Deployment](docs/DEPLOY_NETLIFY.md) · [Architecture](docs/ARCHITECTURE.md)
 
 ![Sample concept layout](assets/sample-plan.svg)
 
 ## What it does
 
 - Accept rectangular plot dimensions in feet or metres, front/rear/side setbacks and a road-facing compass edge.
-- Generate four deterministic concept layouts with up to four bedrooms, three bathrooms and an optional study.
+- Generate four deterministic concept layouts and a manually adjustable fifth layout with up to four bedrooms, three bathrooms and an optional study.
 - Capture a site label, manual coordinates, device GPS (permission required), coordinate-bearing Maps links or GeoJSON points/polygons.
 - Import an approximate north-aligned polygon bounding box only with explicit confirmation.
 - Produce a room schedule, area reconciliation and compact-space warnings.
 - Export an SVG drawing, JSON project snapshot, or printable concept.
 - Keep inputs local in the browser; opening an external map sends the chosen query to that map provider.
 
-## Studio 0.2 — planning workspace
+## Drawing workspace (0.3)
+
+- Three-pane drafting interface: project controls, drawing canvas, inspector.
+- Linework and zone modes; dimension strings, north arrow and scale bar.
+- Manual wing allocation with a 25–75% range; geometry is recomputed, not visually stretched.
+- DXF line and text entities with plot, envelope, room and label layers; units are feet or metres. Schematic only; not validated in commercial CAD packages.
+
+## Planning engine
 
 **Smart fit** evaluates 34 candidate wing splits, minimizing compact-room flags, then relative size shortfall, then asymmetry. The search is deterministic and does not certify architectural suitability.
 

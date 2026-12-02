@@ -14,7 +14,7 @@ Clone or download the repository, install Node.js 22, run `npm test && npm run b
 ## Smoke test
 - Open the home page and select the Family preset.
 - Switch among all four comparison cards; check that the room schedule updates.
-- Inspect a room, zoom and fit, export SVG and CSV.
+- Inspect a room, adjust manual wing allocation, switch linework/zones, zoom and fit, export SVG, DXF and CSV.
 - Export project JSON and import it again. Try a malformed file; it should be rejected.
 - Enter a sample cost rate and contingency; verify the displayed scenario.
 - Test mobile layout and print preview. GPS requires HTTPS and explicit permission.

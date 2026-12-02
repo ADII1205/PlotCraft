@@ -6,3 +6,6 @@ The planner deliberately does not infer buildability from location. Polygon impo
 
 ## Studio 0.2
 `studio.js` composes the strip-layout approach into comparison metrics, area allocation, input-based cost scenarios and validated versioned snapshots. Browser storage is explicit, not automatic. Imported plans are regenerated from validated inputs, never trusted as arbitrary SVG or HTML. `scripts/build.mjs` copies an allowlist of application files into `dist`; Netlify runs the tests before publishing. No backend or location-based legal advice is provided.
+
+## Drawing workspace 0.3
+The manual variant (4) takes an explicit wing ratio between 0.25 and 0.75. It reuses the same area-reconciling geometry engine. Snapshots preserve the ratio when supplied; old snapshots still load. SVG has linework and zone presentation modes. DXF emits LINE and TEXT entities with declared drawing units and separate layers; y coordinates are converted from screen-down to CAD-up. No construction wall or opening entities are claimed.
