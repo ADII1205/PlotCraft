@@ -4,7 +4,7 @@
 Rectangular plot concepts, direction-aware setbacks, three room distributions, manual and browser location input, GeoJSON import, exports, responsive UI and automated unit tests.
 
 ## Implemented in v0.2
-Concept comparison, area breakdown, cost scenarios, presets, room inspection, CSV, zoom, explicit device save/restore, versioned JSON import and Netlify build.
+Smart fit wing-ratio search, concept comparison, area breakdown, cost scenarios, presets, room inspection, CSV, zoom, explicit device save/restore, versioned JSON import and Netlify build.
 
 ## Proposed v0.3
 - Polygon editor and actual polygon-constrained footprint search.

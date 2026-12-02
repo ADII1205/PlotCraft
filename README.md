@@ -16,7 +16,7 @@ A privacy-first, dependency-free residential concept planning workbench.
 ## What it does
 
 - Accept rectangular plot dimensions in feet or metres, front/rear/side setbacks and a road-facing compass edge.
-- Generate three deterministic concept layouts with up to four bedrooms, three bathrooms and an optional study.
+- Generate four deterministic concept layouts with up to four bedrooms, three bathrooms and an optional study.
 - Capture a site label, manual coordinates, device GPS (permission required), coordinate-bearing Maps links or GeoJSON points/polygons.
 - Import an approximate north-aligned polygon bounding box only with explicit confirmation.
 - Produce a room schedule, area reconciliation and compact-space warnings.
@@ -25,8 +25,10 @@ A privacy-first, dependency-free residential concept planning workbench.
 
 ## Studio 0.2 — planning workspace
 
+**Smart fit** evaluates 34 candidate wing splits, minimizing compact-room flags, then relative size shortfall, then asymmetry. The search is deterministic and does not certify architectural suitability.
+
 - Three starter plot presets and interactive room inspection.
-- Compare all three concepts visually with compact-room flags, smallest bedroom area and circulation share.
+- Compare all four concepts visually with compact-room flags, smallest bedroom area and circulation share.
 - Space-allocation breakdown and user-defined INR construction cost scenarios (not a quotation).
 - Export a room schedule as CSV; zoom and fit the schematic drawing.
 - Import versioned project JSON, including v1 snapshots. Explicit save, restore and delete on the current device.

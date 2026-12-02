@@ -1,6 +1,6 @@
 import {generate,METRES_PER_FOOT} from './planner.js';
 import {validateCoords} from './location.js';
-export const VARIANTS=['Balanced','Wider left wing','Wider right wing'];
+export const VARIANTS=['Balanced','Wider left wing','Wider right wing','Smart fit'];
 export const PRESETS={compact:{unit:'ft',width:30,depth:40,front:5,rear:3,side:2,beds:2,baths:1,road:'S',study:false},family:{unit:'ft',width:40,depth:60,front:8,rear:5,side:3,beds:3,baths:2,road:'S',study:false},spacious:{unit:'ft',width:60,depth:80,front:10,rear:8,side:5,beds:4,baths:3,road:'N',study:true}};
 export function analyze(plan){
  const factor=plan.unit==='ft'?METRES_PER_FOOT**2:1;
@@ -21,7 +21,7 @@ export function estimate(plan,rate,contingency){
  return {sqft,base,extra,total:base+extra};
 }
 export function snapshot(input,variant,location={},budget={}){
- if(!input||typeof input!=='object'||!['ft','m'].includes(input.unit)||typeof input.study!=='boolean'||!Number.isInteger(variant)||variant<0||variant>2)throw Error('Invalid project settings.');
+ if(!input||typeof input!=='object'||!['ft','m'].includes(input.unit)||typeof input.study!=='boolean'||!Number.isInteger(variant)||variant<0||variant>3)throw Error('Invalid project settings.');
  const plan=generate(input,variant);
  const coordinates=location.coordinates==null?null:validateCoords(location.coordinates.lat,location.coordinates.lon);
  const address=typeof location.address==='string'?location.address.slice(0,250):'';
