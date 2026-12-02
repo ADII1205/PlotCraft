@@ -4,7 +4,11 @@ Residential schematic drafting in the browser. No account or backend.
 
 [![Build](https://github.com/ADII1205/PlotCraft/actions/workflows/ci.yml/badge.svg)](https://github.com/ADII1205/PlotCraft/actions/workflows/ci.yml) · [Deployment](docs/DEPLOY_NETLIFY.md) · [Architecture](docs/ARCHITECTURE.md)
 
-![Sample concept layout](assets/sample-plan.svg)
+![Bungalow concept illustration](assets/bungalow-study.svg)
+
+*Illustrative exterior study. Open the application for plot-driven visualizations and technical drawings.*
+
+[Sample schematic plan](assets/sample-plan.svg)
 
 ## What it does
 
@@ -18,7 +22,7 @@ Residential schematic drafting in the browser. No account or backend.
 
 ## Visual studio (0.4)
 
-- Parametric axonometric bungalow illustration based on the current plot envelope, with three exterior finishes and an animated roof reveal. Facade details are illustrative, not a 3D construction model.
+- Opening view: parametric axonometric bungalow illustration based on the current plot envelope, with three exterior finishes and an animated roof reveal. Facade details are illustrative, not a 3D construction model.
 - Browser-native on-device AI review and client brief on supported devices. No API key or server billing; model availability varies and a download may be needed. The separate deterministic checklist works everywhere.
 - Independent Python rectangle audit for exported JSON: `python3 tools/audit.py project.json`. Run Python tests with `python3 -m unittest discover -s tools -p 'test_*.py'`.
 
