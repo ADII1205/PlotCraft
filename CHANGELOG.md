@@ -4,3 +4,8 @@
 - Initial conceptual layout engine and responsive interface.
 - Location capture, GeoJSON import, SVG/JSON export and print stylesheet.
 - Geometry, orientation and location unit tests.
+
+## 0.2.0
+- Added concept comparison, design metrics, room inspection, presets and zoom.
+- Added cost scenarios, room CSV, project import and explicit local persistence.
+- Added static deployment build, Netlify configuration, security headers and expanded tests.

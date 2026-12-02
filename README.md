@@ -23,12 +23,22 @@ A privacy-first, dependency-free residential concept planning workbench.
 - Export an SVG drawing, JSON project snapshot, or printable concept.
 - Keep inputs local in the browser; opening an external map sends the chosen query to that map provider.
 
+## Studio 0.2 — planning workspace
+
+- Three starter plot presets and interactive room inspection.
+- Compare all three concepts visually with compact-room flags, smallest bedroom area and circulation share.
+- Space-allocation breakdown and user-defined INR construction cost scenarios (not a quotation).
+- Export a room schedule as CSV; zoom and fit the schematic drawing.
+- Import versioned project JSON, including v1 snapshots. Explicit save, restore and delete on the current device.
+- Static deployment build, security headers and Netlify configuration.
+
 ## Run locally
 
 ```bash
 npm start
 # open http://localhost:8000
 npm test
+npm run build
 ```
 
 Requires Node.js 20+ for tests and Python 3 for the development server. No dependencies to install. Serve over HTTPS or localhost for browser geolocation.
@@ -52,6 +62,7 @@ flowchart TD
 | src/planner.js | Geometry and room-strip allocation |
 | src/location.js | Coordinate validation and GeoJSON parsing |
 | src/drawing.js | Standalone SVG renderer |
+| src/studio.js | Concept comparison, cost scenarios, validated project snapshots and CSV |
 | src/app.js | Browser UI, local inputs and exports |
 | styles/main.css | Responsive design system and print styling |
 | tests/ | Geometry, orientation and location tests |
@@ -59,7 +70,7 @@ flowchart TD
 
 ## Deploy
 
-Host the root directory with any static web host. For GitHub Pages, select the main branch and root directory under repository Settings → Pages. No environment secrets or backend are required. The included CI configuration is intended to run unit tests on pushes and pull requests.
+**Recommended: Netlify via GitHub.** Import this repository, choose branch `main`, build command `npm test && npm run build`, publish directory `dist`. The included `netlify.toml` sets these automatically. No secrets or backend required. See the [complete deployment guide](docs/DEPLOY_NETLIFY.md). CI runs tests and builds the static output on pushes and pull requests.
 
 ## Important limitations
 

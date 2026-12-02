@@ -2,12 +2,14 @@ export const METRES_PER_FOOT = 0.3048;
 const EPS=1e-8;
 export function generate(input, variant=0){
   const {width,depth,front,rear,side,beds,baths,study,road}=input;
-  if(![width,depth,front,rear,side].every(Number.isFinite)||width<=0||depth<=0||[front,rear,side].some(v=>v<0)) throw Error('Enter positive plot dimensions and non-negative setbacks.');
+  if(!['ft','m'].includes(input.unit)||!Number.isInteger(variant)||variant<0||variant>2||typeof study!=='boolean')throw Error('Invalid unit, concept or study option.');
+  if(![width,depth,front,rear,side].every(Number.isFinite)||width<=0||depth<=0||width>100000||depth>100000||[front,rear,side].some(v=>v<0)) throw Error('Enter positive plot dimensions and non-negative setbacks.');
   if(!['N','E','S','W'].includes(road)||!Number.isInteger(beds)||beds<1||beds>4||!Number.isInteger(baths)||baths<1||baths>3) throw Error('Invalid room count or road direction.');
   const horizontal=road==='E'||road==='W';
   const W=horizontal?depth:width,D=horizontal?width:depth;
   const w=W-2*side,d=D-front-rear;
   if(w<=0||d<=0)throw Error('Setbacks leave no buildable area.');
+  if(w*d<1e-10)throw Error('Buildable envelope is too small.');
   const scale=input.unit==='ft'?1/METRES_PER_FOOT:1;
   const hall=1.1*scale;
   if(w-hall<=0)throw Error('Not enough width for a conceptual corridor.');
