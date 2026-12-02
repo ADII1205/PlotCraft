@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "inputs": {
+    "unit": "ft",
+    "width": 40,
+    "depth": 60,
+    "front": 8,
+    "rear": 5,
+    "side": 3,
+    "beds": 2,
+    "baths": 2,
+    "study": false,
+    "road": "S"
+  },
+  "location": {
+    "address": "Illustrative site",
+    "coordinates": null
+  }
+}

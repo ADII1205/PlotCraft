@@ -1,0 +1,5 @@
+# Architecture
+
+Static ES modules; no build step, external geocoding API or persistence layer. generate() is a pure deterministic function. The plot frame is north-up, width east-west, depth north-south. A canonical south-facing frame is rotated for the selected road edge. Front and rear setbacks follow the road-facing axis, and side setbacks apply perpendicular to it. A 1.1 m nominal circulation strip divides two weighted room wings; each wing partitions its available depth. Three split ratios offer alternatives. Rectangles tile the full buildable envelope without overlaps, and the engine reconciles gross area. The renderer uses a scalable SVG with north indicator and road marker.
+
+The planner deliberately does not infer buildability from location. Polygon import uses a local approximate north-aligned rectangular bounding box; explicit confirmation is required before replacing dimensions. Imported geometry is not a legal boundary. The room-size warnings are heuristics and are not legal minimums.

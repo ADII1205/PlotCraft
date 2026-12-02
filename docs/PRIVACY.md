@@ -1,0 +1,3 @@
+# Privacy and data handling
+
+PlotCraft requests browser geolocation only when the user selects Use GPS. Input state is held in browser memory. The app does not upload coordinates, read account data, or store analytics. A user may choose to open Google Maps externally; that sends the address or coordinates to Google and is governed by its own privacy terms. The downloaded project JSON includes the address and location if entered: inspect and remove private data before publishing or sharing. The SVG does not embed coordinates or the address. Never commit actual private plot information to a public repository. Example data is illustrative.
