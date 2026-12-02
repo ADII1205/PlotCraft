@@ -15,3 +15,8 @@
 - Replaced landing-page styling with a drawing-first workstation.
 - Manual wing ratio, technical drawing modes, scale bar and DXF export.
 - Added drafting geometry and export tests.
+
+## 0.4.0
+- Parametric bungalow massing illustration, roof reveal and material finishes.
+- Optional browser-native AI review and client brief, independent offline checklist.
+- Python exported-geometry auditor and Python CI tests.

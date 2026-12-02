@@ -9,3 +9,6 @@ The planner deliberately does not infer buildability from location. Polygon impo
 
 ## Drawing workspace 0.3
 The manual variant (4) takes an explicit wing ratio between 0.25 and 0.75. It reuses the same area-reconciling geometry engine. Snapshots preserve the ratio when supplied; old snapshots still load. SVG has linework and zone presentation modes. DXF emits LINE and TEXT entities with declared drawing units and separate layers; y coordinates are converted from screen-down to CAD-up. No construction wall or opening entities are claimed.
+
+## Visual studio 0.4
+`massing.js` projects geometry into an axonometric SVG, adding illustrative exterior surfaces and a roof reveal. `assistant.js` isolates the optional browser LanguageModel API and provides a separately labeled deterministic checklist. `tools/audit.py` independently validates the exported rectangle geometry using Python's standard library. The Netlify build remains static and does not run a Python server.

@@ -4,3 +4,6 @@ PlotCraft requests browser geolocation only when the user selects Use GPS. Input
 
 ## Project workspace (v0.2)
 Save on device explicitly stores the current inputs, optional site label and coordinates, and cost assumptions in localStorage. Restore and Forget controls are provided. Shared browser profiles are not confidential. JSON and CSV exports may contain project details; review before sharing. The application makes no analytics requests. Opening the external map shares the selected query with the map provider.
+
+## Optional design assistant
+The on-device browser model receives only numeric schematic facts and room names, not site address or coordinates. Browser support varies and the browser may download its model. The app does not call a remote LLM endpoint. AI output is unverified text. The checklist needs no model.

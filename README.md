@@ -16,6 +16,12 @@ Residential schematic drafting in the browser. No account or backend.
 - Export an SVG drawing, JSON project snapshot, or printable concept.
 - Keep inputs local in the browser; opening an external map sends the chosen query to that map provider.
 
+## Visual studio (0.4)
+
+- Parametric axonometric bungalow illustration based on the current plot envelope, with three exterior finishes and an animated roof reveal. Facade details are illustrative, not a 3D construction model.
+- Browser-native on-device AI review and client brief on supported devices. No API key or server billing; model availability varies and a download may be needed. The separate deterministic checklist works everywhere.
+- Independent Python rectangle audit for exported JSON: `python3 tools/audit.py project.json`. Run Python tests with `python3 -m unittest discover -s tools -p 'test_*.py'`.
+
 ## Drawing workspace (0.3)
 
 - Three-pane drafting interface: project controls, drawing canvas, inspector.
