@@ -1,5 +1,7 @@
 # PlotCraft
 
+**[Open the live demo on Vercel ↗](https://plotcraft-rho.vercel.app/)**
+
 Residential schematic drafting in the browser. No account or backend.
 
 [![Build](https://github.com/ADII1205/PlotCraft/actions/workflows/ci.yml/badge.svg)](https://github.com/ADII1205/PlotCraft/actions/workflows/ci.yml) · [Deployment](docs/DEPLOY_NETLIFY.md) · [Architecture](docs/ARCHITECTURE.md)
