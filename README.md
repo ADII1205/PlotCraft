@@ -48,14 +48,20 @@ Residential schematic drafting in the browser. No account or backend.
 
 ## Run locally
 
+Start the local server (requires Python 3):
+
 ```bash
 npm start
-# open http://localhost:8000
+```
+
+Open http://localhost:8000 and leave that terminal running. In a second terminal, use Node.js 20+ to check the project and generate the static deployment output:
+
+```bash
 npm test
 npm run build
 ```
 
-Requires Node.js 20+ for tests and Python 3 for the development server. No dependencies to install. Serve over HTTPS or localhost for browser geolocation.
+No dependencies to install. Serve over HTTPS or localhost for browser geolocation. If you want to check an exported project independently, run `python3 tools/audit.py project.json` from the repository root; this audits modeled rectangle geometry, not compliance with planning rules.
 
 ## Architecture
 
