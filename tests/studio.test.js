@@ -1,4 +1,4 @@
-import {test} from 'node:test';import assert from 'node:assert/strict';import {generate,convertLength} from '../src/planner.js';import {PRESETS,compare,analyze,estimate,snapshot,readSnapshot,roomCSV} from '../src/studio.js';
+import {test} from 'node:test';import assert from 'node:assert/strict';import {generate,convertLength} from '../src/planner.js';import {parseProjectFile,PRESETS,compare,analyze,estimate,snapshot,readSnapshot,roomCSV} from '../src/studio.js';
 for(const [name,input] of Object.entries(PRESETS))test(name+' preset: alternatives reconcile',()=>{const results=compare(input);assert.equal(results.length,4);for(const r of results){assert.ok(Math.abs(Object.values(r.areas).reduce((a,b)=>a+b,0)-r.plan.buildableArea)<1e-6);assert.ok(r.circulation>0&&r.circulation<100);assert.ok(r.smallestBed>0);assert.ok(r.openArea>=0)}});
 test('estimate with explicit rate and contingency',()=>{const plan=generate(PRESETS.family);const x=estimate(plan,2000,10);assert.equal(x.base,plan.buildableArea*2000);assert.ok(Math.abs(x.total-x.base*1.1)<1e-6);assert.throws(()=>estimate(plan,-1,10));assert.throws(()=>estimate(plan,1,101))});
 test('budget unit invariance',()=>{const ft=PRESETS.family,m={...ft,unit:'m'};for(const k of ['width','depth','front','rear','side'])m[k]=convertLength(ft[k],'ft','m');assert.ok(Math.abs(estimate(generate(ft),2000,12).total-estimate(generate(m),2000,12).total)<1e-6)});
@@ -15,4 +15,11 @@ test('malformed nested project fields cannot silently erase saved settings',()=>
   assert.throws(()=>readSnapshot({...project,...fields}),/Invalid project/);
  }
  assert.deepEqual(readSnapshot({schemaVersion:1,inputs:PRESETS.family}).budget,{rate:0,contingency:10});
+});
+
+test('project and geographic JSON accept an optional UTF-8 byte order mark',()=>{
+ const project=snapshot(PRESETS.family,1);
+ assert.deepEqual(readSnapshot(parseProjectFile('\uFEFF'+JSON.stringify(project))),project);
+ assert.equal(parseProjectFile('{"type":"Point"}').type,'Point');
+ assert.throws(()=>parseProjectFile('\uFEFF{'));
 });
