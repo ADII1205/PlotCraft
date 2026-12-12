@@ -43,3 +43,7 @@ export function roomCSV(plan){
  const quote=v=>'"'+String(v).replace(/"/g,'""')+'"';
  return [['Room','Width ('+plan.unit+')','Depth ('+plan.unit+')','Gross area ('+plan.unit+'²)'],...plan.rooms.map(r=>[r.name,r.w.toFixed(2),r.h.toFixed(2),(r.w*r.h).toFixed(2)])].map(row=>row.map(quote).join(',')).join('\r\n')+'\r\n';
 }
+
+export function parseProjectFile(text) {
+ return JSON.parse(text.replace(/^\uFEFF/,''));
+}
