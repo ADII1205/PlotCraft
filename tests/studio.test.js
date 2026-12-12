@@ -8,3 +8,11 @@ test('room CSV header and count',()=>{const p=generate(PRESETS.family);const lin
 test('invalid geometry input and variant',()=>{assert.throws(()=>generate({...PRESETS.family,unit:'bad'}));assert.throws(()=>generate(PRESETS.family,5));assert.throws(()=>generate({...PRESETS.family,study:'yes'}))});
 
 test('smart fit never increases compact flags relative to fixed alternatives',()=>{for(const preset of Object.values(PRESETS))for(const road of ['N','E','S','W'])for(let beds=1;beds<=4;beds++)for(let baths=1;baths<=3;baths++){const input={...preset,road,beds,baths};const choices=compare(input);const smart=choices[3];assert.ok(smart.compact<=Math.min(...choices.slice(0,3).map(r=>r.compact)));assert.deepEqual(generate(input,3),smart.plan);const b=smart.plan.boundary;for(const r of smart.plan.rooms){assert.ok(r.x>=b.x-1e-7&&r.y>=b.y-1e-7&&r.x+r.w<=b.x+b.w+1e-7&&r.y+r.h<=b.y+b.h+1e-7)}}});
+
+test('malformed nested project fields cannot silently erase saved settings',()=>{
+ const project=snapshot(PRESETS.family,1);
+ for(const fields of [{location:'Pune'},{location:[]},{budget:1234},{budget:[]},{location:{address:42}}]){
+  assert.throws(()=>readSnapshot({...project,...fields}),/Invalid project/);
+ }
+ assert.deepEqual(readSnapshot({schemaVersion:1,inputs:PRESETS.family}).budget,{rate:0,contingency:10});
+});
