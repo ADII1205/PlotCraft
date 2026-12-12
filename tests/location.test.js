@@ -19,3 +19,12 @@ test('large polygon rings work in either winding order',()=>{
  assert.deepEqual(read(),forward);
  assert.equal(forward.depthM,111320);
 });
+
+test('prefer a URL destination to its viewport and accept encoded spaces',()=>{
+ const url='https://maps.google.com/maps/@10,20,15z?query=18.15%2C%2074.58';
+ assert.deepEqual(parseLocation(url),{lat:18.15,lon:74.58});
+ assert.deepEqual(parseLocation('+18.15\t+74.58'),{lat:18.15,lon:74.58});
+});
+test('reject partial viewport coordinates and stray text',()=>{
+ for(const value of ['https://maps.google.com/@12,34oops','notes @12,34']) assert.throws(()=>parseLocation(value));
+});
