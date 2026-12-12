@@ -1,5 +1,23 @@
 export function validateCoords(lat,lon){if(!Number.isFinite(lat)||!Number.isFinite(lon)||Math.abs(lat)>90||Math.abs(lon)>180)throw Error('Coordinates must be latitude −90…90 and longitude −180…180.');return {lat,lon};}
-export function parseLocation(text){const raw=text.trim();let m=raw.match(/^(-?\d+(?:\.\d+)?)\s*[, ]\s*(-?\d+(?:\.\d+)?)$/)||raw.match(/@(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)/);if(!m){try{const u=new URL(raw);const q=u.searchParams.get('q')||u.searchParams.get('query');if(q)m=q.match(/^(-?\d+(?:\.\d+)?),\s*(-?\d+(?:\.\d+)?)$/);}catch{}}if(!m)throw Error('Paste a coordinate pair or a full Maps URL containing coordinates. Short links are not resolved.');return validateCoords(Number(m[1]),Number(m[2]));}
+export function parseLocation(text){
+ const raw=text.trim();
+ const pair=/^([+-]?\d+(?:\.\d+)?)\s*[,\s]\s*([+-]?\d+(?:\.\d+)?)$/;
+ let match=raw.match(pair);
+ if(!match){
+  let url;
+  try { url=new URL(raw); } catch { /* Give the same guidance as a missing coordinate pair. */ }
+  if(url && ['http:','https:'].includes(url.protocol)){
+   // An explicit search destination takes precedence over the map viewport.
+   for(const key of ['query','q']){
+    match=url.searchParams.get(key)?.trim().match(pair);
+    if(match) break;
+   }
+   if(!match) match=url.pathname.match(/\/@(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)(?=,|\/|$)/);
+  }
+ }
+ if(!match) throw Error('Paste a coordinate pair or a full Maps URL containing coordinates. Short links are not resolved.');
+ return validateCoords(Number(match[1]),Number(match[2]));
+}
 export function readGeoJSON(data){let g=data;if(!g||typeof g!=='object')throw Error('Invalid GeoJSON object.');if(g.type==='FeatureCollection'){if(!Array.isArray(g.features)||g.features.length!==1)throw Error('Import one feature at a time.');g=g.features[0];}if(g?.type==='Feature')g=g.geometry;if(!g||typeof g!=='object')throw Error('Invalid GeoJSON geometry.');if(g.type==='Point'){if(!Array.isArray(g.coordinates)||g.coordinates.length<2)throw Error('Invalid GeoJSON point.');const [lon,lat]=g.coordinates;return validateCoords(lat,lon);}if(g.type!=='Polygon')throw Error('Only Point and Polygon GeoJSON are supported.');const ring=Array.isArray(g.coordinates)?g.coordinates[0]:null;if(!Array.isArray(ring)||ring.length<4)throw Error('Invalid polygon.');const pts=ring.map(position=>{if(!Array.isArray(position)||position.length<2)throw Error('Invalid polygon position.');const [lon,lat]=position;return validateCoords(lat,lon);});if(pts[0].lat!==pts.at(-1).lat||pts[0].lon!==pts.at(-1).lon)throw Error('Polygon ring must be closed.');
  // Scan the ring without spreading large arrays into a single function call.
  const origin=pts[0];
