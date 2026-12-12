@@ -6,3 +6,16 @@ test('malformed or open GeoJSON produces useful validation errors',()=>{
  assert.throws(()=>readGeoJSON({type:'Polygon',coordinates:[[[0,0],[1,0],[1,1],[0,1]]]}),/ring must be closed/);
  assert.throws(()=>readGeoJSON({type:'Polygon',coordinates:[[[0,0],[0,1],[0,2],[0,0]]]}),/nonzero bounding box/);
 });
+
+test('rejects diagonal rings with area zero even if both bounding dimensions are positive',()=>{
+ assert.throws(()=>readGeoJSON({type:'Polygon',coordinates:[[[0,0],[1,1],[2,2],[0,0]]]}),/nonzero area/);
+});
+test('large polygon rings work in either winding order',()=>{
+ const edge=Array.from({length:150000},(_,i)=>[i/150000,0]);
+ const ring=[...edge,[1,0],[1,1],[0,0]];
+ const read=()=>readGeoJSON({type:'Polygon',coordinates:[ring]});
+ const forward=read();
+ ring.reverse();
+ assert.deepEqual(read(),forward);
+ assert.equal(forward.depthM,111320);
+});
