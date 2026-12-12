@@ -20,7 +20,21 @@ $('geo').addEventListener('change',async()=>{try{const file=$('geo').files[0];if
 function download(name,body,type){const url=URL.createObjectURL(new Blob([body],{type})),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
 $('svgExport').addEventListener('click',()=>{if(current)download('plotcraft-concept.svg',renderSVG(current,mode==='zones'?'zones':'ink'),'image/svg+xml');});
 $('jsonExport').addEventListener('click',()=>{if(!current)return;try{download('plotcraft-project.json',JSON.stringify({...getSnapshot(),plan:current},null,2),'application/json');}catch(e){status(e.message);}});
-$('print').addEventListener('click',()=>{if(current&&mode==='villa')setMode('ink');window.print()});
+let priorView=null;
+window.addEventListener('beforeprint',()=>{
+ if(!current || priorView) return;
+ priorView={mode,zoom};
+ if(mode==='villa') setMode('ink');
+ setZoom(1);
+});
+window.addEventListener('afterprint',()=>{
+ if(!priorView) return;
+ const saved=priorView;
+ priorView=null;
+ if(saved.mode!==mode) setMode(saved.mode);
+ setZoom(saved.zoom);
+});
+$('print').addEventListener('click',()=>window.print());
 
 
 const fmt=n=>n.toLocaleString(undefined,{maximumFractionDigits:1});

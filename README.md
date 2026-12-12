@@ -19,7 +19,7 @@ Residential schematic drafting in the browser. No account or backend.
 - Capture a site label, manual coordinates, device GPS (permission required), coordinate-bearing Maps links or GeoJSON points/polygons.
 - Import an approximate north-aligned polygon bounding box only with explicit confirmation.
 - Produce a room schedule, area reconciliation and compact-space warnings.
-- Export an SVG drawing, JSON project snapshot, or printable concept.
+- Export an SVG drawing, JSON project snapshot, or printable concept. Print preview fits the full drawing and switches the villa to a floor plan. Closing preview restores the previous view and zoom.
 - Keep inputs local in the browser; opening an external map sends the chosen query to that map provider.
 
 ## Visual studio (0.4)
