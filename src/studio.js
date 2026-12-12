@@ -22,6 +22,10 @@ export function estimate(plan,rate,contingency){
 }
 export function snapshot(input,variant,location={},budget={}){
  if(!input||typeof input!=='object'||!['ft','m'].includes(input.unit)||typeof input.study!=='boolean'||!Number.isInteger(variant)||variant<0||variant>4)throw Error('Invalid project settings.');
+ for(const [name,record] of Object.entries({location,budget})){
+  if(!record || typeof record!=='object' || Array.isArray(record)) throw Error('Invalid project '+name+'.');
+ }
+ if(location.address!=null && typeof location.address!=='string') throw Error('Invalid project address.');
  const plan=generate(input,variant);
  const coordinates=location.coordinates==null?null:validateCoords(location.coordinates.lat,location.coordinates.lon);
  const address=typeof location.address==='string'?location.address.slice(0,250):'';
